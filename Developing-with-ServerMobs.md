@@ -137,8 +137,8 @@ public static final EntityType<ExampleEntity> EXAMPLE_ENTITY = Registry.register
 );
 
 //Check ServerEntityModelLoader for constructors with more options
-//Automatically loads model from mod resources
-private static final ServerEntityModelLoader EXAMPLE_ENTITY_LOADER = new ServerEntityModelLoader(EXAMPLE_ENTITY);
+//Automatically loads model from mod resources, and disables damage tint for this model
+private static final ServerEntityModelLoader EXAMPLE_ENTITY_LOADER = new ServerEntityModelLoader(EXAMPLE_ENTITY, false);
 static {
     ExampleEntity.setBakedModelSupplier(EXAMPLE_ENTITY_LOADER::getBakedModel);
 }
@@ -156,3 +156,34 @@ PolymerRPUtils.markAsRequired(); //Without the resourcepack, clients will just s
 
 PolymerEntityUtils.registerType(EXAMPLE_ENTITY);
 ```
+
+## Step 5: Creating a model
+
+### Resource Structure
+
+Resources for a specific entity go in this folder:
+`resources/assets/<modid>/server_entities/<example_entity>`
+
+The folder should contain an `<example_entity>.bbmodel` and an `<example_entity>.png`. You should add `<example_entity>_tint.png` unless you disable damage tint on your entity.
+
+### Model Restrictions
+* Create it with [Blockbench](https://www.blockbench.net/).
+* Mesh is not supported.
+* It must have only one texture
+* Each group is a separate item model
+* It must be item-model compatible, that is:
+  * Each group has a maximum size of a few blocks by a few blocks. (I can't remember the exact values)
+  * Each box can only be rotated in one axis by either:
+    * 0&deg;
+    * &plusmn; 22.5&deg;
+    * &plusmn; 45&deg;
+* If you create a box in a root group called hitbox, ServerMobs API will log it's mc-scale size in the console
+* The whole display model should be inside a root group called base
+
+<details>
+<summary>Example Group Setup</summary>
+
+For the crocodile:
+
+![Group Overview](https://i.imgur.com/qpXnbWi.png)
+</details>
